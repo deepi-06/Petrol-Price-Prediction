@@ -1,0 +1,542 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- =====================================================
+         HERO SECTION
+    ====================================================== -->
+
+    <div class="row">
+
+        <div class="col-lg-12">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center p-5">
+
+                    <h1 class="fw-bold text-primary">
+                        🚗 Petrol Price Prediction Dashboard
+                    </h1>
+
+                    <p class="lead mt-3">
+                        Predict petrol prices and analyze historical
+                        fuel price trends across India.
+                    </p>
+
+                    <a
+                        href="{{ url_for('live') }}"
+                        class="btn btn-primary btn-lg mt-3"
+                    >
+                        ⛽ View Live Fuel Prices
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         STATISTICS ROW 1
+    ====================================================== -->
+
+    <div class="row g-4 mt-2">
+
+        <!-- TOTAL RECORDS -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 text-center h-100">
+
+                <div class="card-body">
+
+                    <h5 class="text-muted">
+                        Total Records
+                    </h5>
+
+                    <h2 class="fw-bold text-primary">
+
+                        {{ total_records|default(0)|int }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- AVERAGE PETROL -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 text-center h-100">
+
+                <div class="card-body">
+
+                    <h5 class="text-muted">
+                        Average Petrol Price
+                    </h5>
+
+                    <h2 class="fw-bold text-danger">
+
+                        ₹ {{ avg_petrol|default(0)|float|round(2) }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- AVERAGE DIESEL -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 text-center h-100">
+
+                <div class="card-body">
+
+                    <h5 class="text-muted">
+                        Average Diesel Price
+                    </h5>
+
+                    <h2 class="fw-bold text-success">
+
+                        ₹ {{ avg_diesel|default(0)|float|round(2) }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         STATISTICS ROW 2
+    ====================================================== -->
+
+    <div class="row g-4 mt-2">
+
+        <!-- HIGHEST PETROL -->
+
+        <div class="col-md-6">
+
+            <div class="card shadow border-0 text-center h-100">
+
+                <div class="card-body">
+
+                    <h5 class="text-muted">
+                        Highest Petrol Price
+                    </h5>
+
+                    <h2 class="fw-bold text-danger">
+
+                        ₹ {{ highest_petrol|default(0)|float|round(2) }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOWEST PETROL -->
+
+        <div class="col-md-6">
+
+            <div class="card shadow border-0 text-center h-100">
+
+                <div class="card-body">
+
+                    <h5 class="text-muted">
+                        Lowest Petrol Price
+                    </h5>
+
+                    <h2 class="fw-bold text-primary">
+
+                        ₹ {{ lowest_petrol|default(0)|float|round(2) }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CHARTS
+    ====================================================== -->
+
+    <div class="row g-4 mt-2">
+
+        <!-- PETROL CHART -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow border-0 h-100">
+
+                <div class="card-header bg-white">
+
+                    <h5 class="fw-bold mb-0">
+                        📈 Petrol Price Overview
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas
+                        id="petrolChart"
+                        height="250"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DIESEL CHART -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow border-0 h-100">
+
+                <div class="card-header bg-white">
+
+                    <h5 class="fw-bold mb-0">
+                        📊 Diesel Price Overview
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas
+                        id="dieselChart"
+                        height="250"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PROJECT SUMMARY
+    ====================================================== -->
+
+    <div class="row mt-4">
+
+        <div class="col-lg-12">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-white">
+
+                    <h4 class="fw-bold mb-0">
+                        Project Summary
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        The Petrol Price Prediction Dashboard analyzes
+                        historical fuel price data and provides petrol
+                        price predictions based on historical patterns
+                        and related fuel-price factors.
+                    </p>
+
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <ul class="list-unstyled">
+
+                                <li class="mb-2">
+                                    ✔ Petrol Price Prediction
+                                </li>
+
+                                <li class="mb-2">
+                                    ✔ Historical Fuel Price Analysis
+                                </li>
+
+                                <li class="mb-2">
+                                    ✔ Live Fuel Price Module
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <ul class="list-unstyled">
+
+                                <li class="mb-2">
+                                    ✔ Market Summary
+                                </li>
+
+                                <li class="mb-2">
+                                    ✔ Interactive Charts
+                                </li>
+
+                                <li class="mb-2">
+                                    ✔ Responsive Dashboard
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     CHART.JS
+====================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        /*
+         * Petrol chart data
+         *
+         * These variables should be provided
+         * by your Flask app.py.
+         */
+
+        const petrolLabels =
+            {{ petrol_labels|default([])|tojson }};
+
+        const petrolValues =
+            {{ petrol_values|default([])|tojson }};
+
+
+        const dieselLabels =
+            {{ diesel_labels|default([])|tojson }};
+
+        const dieselValues =
+            {{ diesel_values|default([])|tojson }};
+
+
+        /* =================================================
+           PETROL CHART
+        ================================================= */
+
+        const petrolCanvas =
+            document.getElementById("petrolChart");
+
+        if (petrolCanvas) {
+
+            new Chart(
+                petrolCanvas,
+                {
+
+                    type: "line",
+
+                    data: {
+
+                        labels: petrolLabels,
+
+                        datasets: [
+
+                            {
+
+                                label:
+                                    "Petrol Price (₹/L)",
+
+                                data:
+                                    petrolValues,
+
+                                tension: 0.3,
+
+                                fill: false
+
+                            }
+
+                        ]
+
+                    },
+
+                    options: {
+
+                        responsive: true,
+
+                        maintainAspectRatio: false,
+
+                        scales: {
+
+                            y: {
+
+                                beginAtZero: false,
+
+                                title: {
+
+                                    display: true,
+
+                                    text:
+                                        "Price (₹/L)"
+
+                                }
+
+                            },
+
+                            x: {
+
+                                title: {
+
+                                    display: true,
+
+                                    text:
+                                        "Date"
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* =================================================
+           DIESEL CHART
+        ================================================= */
+
+        const dieselCanvas =
+            document.getElementById("dieselChart");
+
+        if (dieselCanvas) {
+
+            new Chart(
+                dieselCanvas,
+                {
+
+                    type: "line",
+
+                    data: {
+
+                        labels: dieselLabels,
+
+                        datasets: [
+
+                            {
+
+                                label:
+                                    "Diesel Price (₹/L)",
+
+                                data:
+                                    dieselValues,
+
+                                tension: 0.3,
+
+                                fill: false
+
+                            }
+
+                        ]
+
+                    },
+
+                    options: {
+
+                        responsive: true,
+
+                        maintainAspectRatio: false,
+
+                        scales: {
+
+                            y: {
+
+                                beginAtZero: false,
+
+                                title: {
+
+                                    display: true,
+
+                                    text:
+                                        "Price (₹/L)"
+
+                                }
+
+                            },
+
+                            x: {
+
+                                title: {
+
+                                    display: true,
+
+                                    text:
+                                        "Date"
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+            );
+
+        }
+
+    }
+
+);
+
+</script>
+
+
+{% endblock %}

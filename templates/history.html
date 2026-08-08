@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Historical Analysis{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+    <div class="row mb-4">
+
+        <div class="col">
+
+            <h2 class="fw-bold text-primary">
+                📈 Historical Petrol Price Analysis
+            </h2>
+
+            <p class="text-muted">
+                View and analyze historical petrol and diesel prices across India.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Search Box -->
+    <div class="row mb-3">
+
+        <div class="col-md-4">
+
+            <input
+                type="text"
+                id="searchInput"
+                class="form-control"
+                placeholder="Search by City or State...">
+
+        </div>
+
+    </div>
+
+    <!-- History Table -->
+    <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4>Historical Fuel Price Records</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover" id="historyTable">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>Date</th>
+                            <th>City</th>
+                            <th>State</th>
+                            <th>Petrol Price (₹)</th>
+                            <th>Diesel Price (₹)</th>
+                            <th>Petrol VAT (%)</th>
+                            <th>Diesel VAT (%)</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in history %}
+
+                        <tr>
+
+                            <td>{{ row.date }}</td>
+
+                            <td>{{ row.city }}</td>
+
+                            <td>{{ row.state }}</td>
+
+                            <td>₹ {{ row.petrol_price_inr_per_litre }}</td>
+
+                            <td>₹ {{ row.diesel_price_inr_per_litre }}</td>
+
+                            <td>{{ row.state_vat_petrol_pct }}</td>
+
+                            <td>{{ row.state_vat_diesel_pct }}</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row mt-4">
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center">
+
+                <div class="card-body">
+
+                    <h5>Total Records</h5>
+
+                    <h3>{{ history|length }}</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center">
+
+                <div class="card-body">
+
+                    <h5>Analysis Type</h5>
+
+                    <h3>Historical</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow text-center">
+
+                <div class="card-body">
+
+                    <h5>Data Source</h5>
+
+                    <h3>CSV Dataset</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function () {
+
+    let filter = this.value.toLowerCase();
+
+    let rows = document.querySelectorAll("#historyTable tbody tr");
+
+    rows.forEach(row => {
+
+        let text = row.innerText.toLowerCase();
+
+        row.style.display = text.includes(filter) ? "" : "none";
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

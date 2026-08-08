@@ -1,0 +1,351 @@
+{% extends "base.html" %}
+
+{% block title %}About Project{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Header -->
+    <div class="row mb-4">
+
+        <div class="col">
+
+            <h2 class="fw-bold text-primary">
+                ℹ️ About Petrol Price Prediction Dashboard
+            </h2>
+
+            <p class="text-muted">
+                Machine Learning based Petrol Price Prediction System
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Project Overview -->
+    <div class="card shadow-lg border-0 mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4>Project Overview</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                AI Petrol Price Prediction is a web application that predicts
+                future petrol prices using Machine Learning. It analyzes
+                historical fuel price data, diesel prices, VAT percentages,
+                and other influencing factors to estimate petrol prices.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Objectives -->
+    <div class="card shadow-lg border-0 mb-4">
+
+        <div class="card-header bg-success text-white">
+
+            <h4>Project Objectives</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <ul>
+
+                <li>Predict petrol prices using Machine Learning.</li>
+
+                <li>Analyze historical petrol and diesel prices.</li>
+
+                <li>Provide an interactive dashboard for visualization.</li>
+
+                <li>Display live fuel prices.</li>
+
+                <li>Generate accurate price predictions.</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Dataset -->
+    <div class="card shadow-lg border-0 mb-4">
+
+        <div class="card-header bg-warning">
+
+            <h4>Dataset Information</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Column</th>
+
+                        <th>Description</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Date</td>
+                        <td>Date of fuel price record</td>
+                    </tr>
+
+                    <tr>
+                        <td>City</td>
+                        <td>City Name</td>
+                    </tr>
+
+                    <tr>
+                        <td>State</td>
+                        <td>State Name</td>
+                    </tr>
+
+                    <tr>
+                        <td>Petrol Price</td>
+                        <td>Petrol price per litre</td>
+                    </tr>
+
+                    <tr>
+                        <td>Diesel Price</td>
+                        <td>Diesel price per litre</td>
+                    </tr>
+
+                    <tr>
+                        <td>Petrol VAT</td>
+                        <td>State VAT for petrol</td>
+                    </tr>
+
+                    <tr>
+                        <td>Diesel VAT</td>
+                        <td>State VAT for diesel</td>
+                    </tr>
+
+                    <tr>
+                        <td>Long Freeze</td>
+                        <td>Indicates long price freeze period</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Technology Stack -->
+    <div class="card shadow-lg border-0 mb-4">
+
+        <div class="card-header bg-info text-white">
+
+            <h4>Technology Stack</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <ul>
+
+                        <li>Python</li>
+
+                        <li>Flask</li>
+
+                        <li>Pandas</li>
+
+                        <li>NumPy</li>
+
+                        <li>Scikit-Learn</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <ul>
+
+                        <li>Bootstrap 5</li>
+
+                        <li>Chart.js</li>
+
+                        <li>HTML5</li>
+
+                        <li>CSS3</li>
+
+                        <li>JavaScript</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Machine Learning Workflow -->
+    <div class="card shadow-lg border-0 mb-4">
+
+        <div class="card-header bg-secondary text-white">
+
+            <h4>Machine Learning Workflow</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <ol>
+
+                <li>Data Collection</li>
+
+                <li>Data Cleaning</li>
+
+                <li>Feature Engineering</li>
+
+                <li>Data Preprocessing</li>
+
+                <li>Model Training</li>
+
+                <li>Prediction</li>
+
+                <li>Performance Evaluation</li>
+
+            </ol>
+
+        </div>
+
+    </div>
+
+    <!-- Features -->
+    <div class="card shadow-lg border-0 mb-4">
+
+        <div class="card-header bg-dark text-white">
+
+            <h4>Project Features</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <ul>
+
+                        <li>Petrol Price Prediction</li>
+
+                        <li>Historical Analysis</li>
+
+                        <li>Market Summary</li>
+
+                        <li>Live Fuel Prices</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <ul>
+
+                        <li>Interactive Dashboard</li>
+
+                        <li>Responsive Design</li>
+
+                        <li>Prediction History</li>
+
+                        <li>Data Visualization</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Future Enhancements -->
+    <div class="card shadow-lg border-0 mb-4">
+
+        <div class="card-header bg-danger text-white">
+
+            <h4>Future Scope</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <ul>
+
+                <li>Integration with live fuel price APIs.</li>
+
+                <li>Mobile application development.</li>
+
+                <li>AI-powered price forecasting.</li>
+
+                <li>Weather and crude oil price analysis.</li>
+
+                <li>SMS and email price alerts.</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Future Enhancements -->
+    <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-danger text-white">
+
+            <h4>Future Enhancements</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <ul>
+
+                <li>Integration with live fuel price APIs.</li>
+
+                <li>Mobile application development.</li>
+
+                <li>AI-powered price forecasting.</li>
+
+                <li>Weather and crude oil price analysis.</li>
+
+                <li>SMS and email price alerts.</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

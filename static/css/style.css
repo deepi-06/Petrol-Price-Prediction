@@ -1,0 +1,1439 @@
+/* ===========================================
+   AI Petrol Price Prediction Dashboard
+   style.css
+=========================================== */
+
+/* Google Font */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===========================
+   Body
+=========================== */
+
+body{
+
+    background:#f4f7fc;
+    color:#333;
+}
+
+/* ===========================
+   Sidebar
+=========================== */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:260px;
+
+    height:100vh;
+
+    background:#0d6efd;
+
+    color:white;
+
+    overflow-y:auto;
+
+    transition:0.3s;
+
+    z-index:1000;
+
+}
+
+/* Logo */
+
+.logo{
+
+    padding:30px 20px;
+
+}
+
+.logo h3{
+
+    font-size:28px;
+
+    font-weight:700;
+
+}
+
+.logo p{
+
+    font-size:14px;
+
+    opacity:0.8;
+
+}
+
+/* Sidebar Menu */
+
+.sidebar ul{
+
+    list-style:none;
+
+    padding-left:0;
+
+}
+
+.sidebar ul li{
+
+    margin:10px 0;
+
+}
+
+.sidebar ul li a{
+
+    display:block;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:15px 25px;
+
+    transition:0.3s;
+
+    font-size:16px;
+
+}
+
+.sidebar ul li a:hover{
+
+    background:white;
+
+    color:#0d6efd;
+
+    border-radius:10px;
+
+}
+
+.sidebar ul li a i{
+
+    margin-right:10px;
+
+}
+
+/* ===========================
+   Main Content
+=========================== */
+
+.main-content{
+
+    margin-left:260px;
+
+    padding:25px;
+
+}
+
+/* ===========================
+   Navbar
+=========================== */
+
+.navbar{
+
+    border-radius:12px;
+
+    padding:15px;
+
+}
+
+.navbar h4{
+
+    font-weight:700;
+
+}
+
+#liveDateTime{
+
+    color:#0d6efd;
+
+    font-size:15px;
+
+}
+
+/* ===========================
+   Footer
+=========================== */
+
+footer{
+
+    color:#777;
+
+    font-size:14px;
+
+}
+
+/* ===========================
+   Card
+=========================== */
+
+.card{
+
+    border:none;
+
+    border-radius:15px;
+
+    transition:0.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 10px 20px rgba(0,0,0,0.15);
+
+}
+
+.card-header{
+
+    border-radius:15px 15px 0 0 !important;
+
+    font-weight:600;
+
+}
+
+/* ===========================
+   Hero Section
+=========================== */
+
+.hero{
+
+    background:linear-gradient(135deg,#0d6efd,#4da3ff);
+
+    color:white;
+
+    border-radius:20px;
+
+    padding:50px;
+
+    text-align:center;
+
+}
+
+.hero h1{
+
+    font-size:42px;
+
+    font-weight:700;
+
+}
+
+.hero p{
+
+    font-size:18px;
+
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.btn{
+
+    border-radius:10px;
+
+    padding:10px 20px;
+
+}
+
+.btn-primary{
+
+    background:#0d6efd;
+
+    border:none;
+
+}
+
+.btn-primary:hover{
+
+    background:#0b5ed7;
+
+}
+
+/* ===========================
+   Form
+=========================== */
+
+.form-control{
+
+    border-radius:10px;
+
+    padding:12px;
+
+}
+
+.form-select{
+
+    border-radius:10px;
+
+    padding:12px;
+
+}
+
+/* ===========================
+   Table
+=========================== */
+
+.table{
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+}
+
+.table thead{
+
+    background:#0d6efd;
+
+    color:white;
+
+}
+
+/* ===========================
+   Alert
+=========================== */
+
+.alert{
+
+    border-radius:10px;
+
+}
+
+/* ======================================================
+   DASHBOARD CARDS
+====================================================== */
+
+.dashboard-card{
+
+    border-radius:15px;
+
+    padding:25px;
+
+    color:#fff;
+
+    transition:0.3s ease;
+
+    cursor:pointer;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.dashboard-card h5{
+
+    font-size:16px;
+
+    font-weight:600;
+
+}
+
+.dashboard-card h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    margin-top:15px;
+
+}
+
+.dashboard-card i{
+
+    font-size:40px;
+
+    float:right;
+
+    opacity:0.25;
+
+}
+
+/* Different Card Colors */
+
+.bg-card1{
+
+    background:linear-gradient(135deg,#0d6efd,#4d94ff);
+
+}
+
+.bg-card2{
+
+    background:linear-gradient(135deg,#198754,#38c172);
+
+}
+
+.bg-card3{
+
+    background:linear-gradient(135deg,#dc3545,#ff6b6b);
+
+}
+
+.bg-card4{
+
+    background:linear-gradient(135deg,#fd7e14,#ffb347);
+
+}
+
+/* ======================================================
+   STATISTICS BOXES
+====================================================== */
+
+.stat-box{
+
+    background:#fff;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+
+}
+
+.stat-box h3{
+
+    color:#0d6efd;
+
+    font-weight:700;
+
+}
+
+.stat-box p{
+
+    color:#777;
+
+}
+
+/* ======================================================
+   CHART SECTION
+====================================================== */
+
+.chart-card{
+
+    background:#fff;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+
+}
+
+.chart-card canvas{
+
+    width:100% !important;
+
+    height:350px !important;
+
+}
+
+/* ======================================================
+   PREDICTION FORM
+====================================================== */
+
+.prediction-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.10);
+
+}
+
+.prediction-card h3{
+
+    color:#0d6efd;
+
+    margin-bottom:20px;
+
+}
+
+/* ======================================================
+   INPUT FIELDS
+====================================================== */
+
+input,
+
+select{
+
+    border-radius:10px !important;
+
+    height:48px;
+
+}
+
+input:focus,
+
+select:focus{
+
+    border-color:#0d6efd !important;
+
+    box-shadow:0 0 8px rgba(13,110,253,0.25);
+
+}
+
+/* ======================================================
+   RESULT CARD
+====================================================== */
+
+.result-card{
+
+    background:linear-gradient(135deg,#198754,#28a745);
+
+    color:white;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    text-align:center;
+
+}
+
+.result-card h1{
+
+    font-size:48px;
+
+    font-weight:700;
+
+}
+
+.result-card h5{
+
+    margin-top:10px;
+
+}
+
+/* ======================================================
+   TABLE DESIGN
+====================================================== */
+
+.table{
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+}
+
+.table thead{
+
+    background:#0d6efd;
+
+    color:#fff;
+
+}
+
+.table tbody tr:hover{
+
+    background:#eef4ff;
+
+}
+
+/* ======================================================
+   SEARCH BOX
+====================================================== */
+
+#searchInput{
+
+    border-radius:30px;
+
+    padding-left:20px;
+
+}
+
+/* ======================================================
+   BUTTONS
+====================================================== */
+
+.btn{
+
+    border-radius:10px;
+
+    transition:0.3s;
+
+}
+
+.btn:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ======================================================
+   ALERTS
+====================================================== */
+
+.alert{
+
+    border-radius:12px;
+
+}
+
+/* ======================================================
+   INFO CARDS
+====================================================== */
+
+.info-card{
+
+    background:#ffffff;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+}
+
+.info-card h4{
+
+    color:#0d6efd;
+
+}
+
+/* ======================================================
+   BADGES
+====================================================== */
+
+.badge-custom{
+
+    background:#0d6efd;
+
+    color:white;
+
+    padding:8px 15px;
+
+    border-radius:25px;
+
+}
+
+/* ======================================================
+   HOVER ANIMATION
+====================================================== */
+
+.card,
+
+.chart-card,
+
+.prediction-card,
+
+.info-card{
+
+    transition:0.3s ease;
+
+}
+
+.card:hover,
+
+.chart-card:hover,
+
+.prediction-card:hover,
+
+.info-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+
+}
+
+/* ======================================================
+   SECTION TITLE
+====================================================== */
+
+.section-title{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:#0d6efd;
+
+    margin-bottom:20px;
+
+}
+
+/* ======================================================
+   HORIZONTAL LINE
+====================================================== */
+
+hr{
+
+    opacity:0.2;
+
+}
+
+/* ======================================================
+   LIVE PRICE CARDS
+====================================================== */
+
+.live-price-card{
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+
+}
+
+.live-price-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.live-price-card h5{
+
+    color:#666;
+
+    font-weight:600;
+
+}
+
+.live-price-card h1{
+
+    font-size:48px;
+
+    font-weight:700;
+
+    color:#dc3545;
+
+}
+
+.live-price-card span{
+
+    font-size:15px;
+
+    color:#888;
+
+}
+
+/* ======================================================
+   MARKET SUMMARY
+====================================================== */
+
+.market-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+
+}
+
+.market-card h4{
+
+    color:#0d6efd;
+
+}
+
+.market-card h2{
+
+    font-size:40px;
+
+    font-weight:bold;
+
+    margin-top:10px;
+
+}
+
+/* ======================================================
+   HISTORY TABLE
+====================================================== */
+
+.history-table{
+
+    background:white;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+}
+
+.history-table th{
+
+    background:#0d6efd;
+
+    color:white;
+
+    text-align:center;
+
+}
+
+.history-table td{
+
+    text-align:center;
+
+    vertical-align:middle;
+
+}
+
+/* ======================================================
+   TABLE ROW EFFECT
+====================================================== */
+
+.history-table tbody tr{
+
+    transition:0.3s;
+
+}
+
+.history-table tbody tr:hover{
+
+    background:#eef6ff;
+
+    transform:scale(1.01);
+
+}
+
+/* ======================================================
+   ABOUT PAGE
+====================================================== */
+
+.about-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+
+}
+
+.about-card h2{
+
+    color:#0d6efd;
+
+    font-weight:700;
+
+}
+
+.about-card h4{
+
+    margin-top:25px;
+
+    color:#198754;
+
+}
+
+.about-card ul{
+
+    padding-left:20px;
+
+}
+
+.about-card li{
+
+    margin-bottom:10px;
+
+}
+
+/* ======================================================
+   TECHNOLOGY TAGS
+====================================================== */
+
+.tech-badge{
+
+    display:inline-block;
+
+    background:#0d6efd;
+
+    color:white;
+
+    padding:10px 18px;
+
+    margin:6px;
+
+    border-radius:25px;
+
+    font-size:14px;
+
+}
+
+/* ======================================================
+   PROJECT FEATURES
+====================================================== */
+
+.feature-box{
+
+    background:white;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    padding:20px;
+
+    box-shadow:0 6px 15px rgba(0,0,0,0.08);
+
+    transition:.3s;
+
+}
+
+.feature-box:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.feature-box i{
+
+    font-size:40px;
+
+    color:#0d6efd;
+
+    margin-bottom:15px;
+
+}
+
+.feature-box h5{
+
+    font-weight:600;
+
+}
+
+/* ======================================================
+   INFORMATION BOX
+====================================================== */
+
+.info-box{
+
+    background:#eef6ff;
+
+    border-left:6px solid #0d6efd;
+
+    border-radius:10px;
+
+    padding:20px;
+
+}
+
+/* ======================================================
+   CHART CONTAINER
+====================================================== */
+
+.chart-container{
+
+    position:relative;
+
+    width:100%;
+
+    height:400px;
+
+}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+
+footer{
+
+    margin-top:50px;
+
+    padding:20px;
+
+    text-align:center;
+
+    color:#777;
+
+    font-size:14px;
+
+}
+
+/* ======================================================
+   SCROLLBAR
+====================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f1f1f1;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#0d6efd;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#084298;
+
+}
+
+/* ======================================================
+   LOADING SPINNER
+====================================================== */
+
+.loader{
+
+    width:60px;
+
+    height:60px;
+
+    border:6px solid #ddd;
+
+    border-top:6px solid #0d6efd;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+    margin:auto;
+
+}
+
+@keyframes spin{
+
+    100%{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/* ======================================================
+   FADE ANIMATION
+====================================================== */
+
+.fade-in{
+
+    animation:fadeIn 1s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ======================================================
+   SLIDE ANIMATION
+====================================================== */
+
+.slide-up{
+
+    animation:slideUp .8s ease;
+
+}
+
+@keyframes slideUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width:1200px){
+
+    .main-content{
+
+        margin-left:220px;
+
+    }
+
+    .sidebar{
+
+        width:220px;
+
+    }
+
+}
+
+@media (max-width:992px){
+
+    .sidebar{
+
+        position:relative;
+
+        width:100%;
+
+        height:auto;
+
+    }
+
+    .main-content{
+
+        margin-left:0;
+
+    }
+
+    .navbar h4{
+
+        font-size:20px;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .dashboard-card h2{
+
+        font-size:28px;
+
+    }
+
+    .hero h1{
+
+        font-size:30px;
+
+    }
+
+    .hero p{
+
+        font-size:16px;
+
+    }
+
+    .chart-card canvas{
+
+        height:280px !important;
+
+    }
+
+}
+
+@media (max-width:576px){
+
+    .main-content{
+
+        padding:15px;
+
+    }
+
+    .dashboard-card{
+
+        padding:20px;
+
+    }
+
+    .result-card h1{
+
+        font-size:36px;
+
+    }
+
+}
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+.dark-mode{
+
+    background:#121212;
+
+    color:white;
+
+}
+
+.dark-mode .sidebar{
+
+    background:#1b1b1b;
+
+}
+
+.dark-mode .card,
+
+.dark-mode .prediction-card,
+
+.dark-mode .chart-card,
+
+.dark-mode .market-card,
+
+.dark-mode .about-card,
+
+.dark-mode .live-price-card{
+
+    background:#232323;
+
+    color:white;
+
+}
+
+.dark-mode .table{
+
+    color:white;
+
+}
+
+.dark-mode .table tbody tr:hover{
+
+    background:#333;
+
+}
+
+.dark-mode .form-control,
+
+.dark-mode .form-select{
+
+    background:#2d2d2d;
+
+    color:white;
+
+    border:1px solid #555;
+
+}
+
+.dark-mode .navbar{
+
+    background:#1f1f1f !important;
+
+    color:white;
+
+}
+
+.dark-mode footer{
+
+    color:#ccc;
+
+}
+
+/* =====================================================
+   CARD ANIMATION
+===================================================== */
+
+.card{
+
+    animation:fadeCard .7s ease;
+
+}
+
+@keyframes fadeCard{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =====================================================
+   BUTTON EFFECT
+===================================================== */
+
+.btn{
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/* =====================================================
+   ICON ANIMATION
+===================================================== */
+
+i{
+
+    transition:.3s;
+
+}
+
+i:hover{
+
+    transform:rotate(8deg) scale(1.1);
+
+}
+
+/* =====================================================
+   PAGE TITLE
+===================================================== */
+
+.page-title{
+
+    font-size:32px;
+
+    font-weight:700;
+
+    color:#0d6efd;
+
+    margin-bottom:20px;
+
+}
+
+/* =====================================================
+   SMALL LABEL
+===================================================== */
+
+.small-text{
+
+    color:#777;
+
+    font-size:14px;
+
+}
+
+/* =====================================================
+   PRICE VALUE
+===================================================== */
+
+.price{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    color:#198754;
+
+}
+
+/* =====================================================
+   SHADOW UTILITIES
+===================================================== */
+
+.shadow-light{
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.shadow-heavy{
+
+    box-shadow:0 12px 25px rgba(0,0,0,.18);
+
+}
+
+/* =====================================================
+   ROUND IMAGE
+===================================================== */
+
+.round-image{
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+}
+
+/* =====================================================
+   TEXT COLORS
+===================================================== */
+
+.text-primary-custom{
+
+    color:#0d6efd;
+
+}
+
+.text-success-custom{
+
+    color:#198754;
+
+}
+
+.text-danger-custom{
+
+    color:#dc3545;
+
+}
+
+.text-warning-custom{
+
+    color:#fd7e14;
+
+}
+
+/* =====================================================
+   END OF CSS
+===================================================== */

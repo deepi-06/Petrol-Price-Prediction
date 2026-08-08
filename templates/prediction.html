@@ -1,0 +1,631 @@
+{% extends "base.html" %}
+
+{% block title %}Petrol Price Prediction{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="row mb-4">
+
+        <div class="col-lg-12">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center p-4">
+
+                    <h1 class="fw-bold text-primary">
+                        ⛽ Petrol Price Prediction
+                    </h1>
+
+                    <p class="text-muted mb-0">
+                        Check today's petrol price and predict
+                        tomorrow's petrol price using historical
+                        price trends.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         STATE / CITY SELECTION
+    ====================================================== -->
+
+    <div class="row g-4">
+
+        <!-- STATE -->
+
+        <div class="col-lg-5">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body">
+
+                    <label
+                        class="form-label fw-semibold"
+                        for="stateSelect"
+                    >
+                        State
+                    </label>
+
+                    <select
+                        id="stateSelect"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            Select State
+                        </option>
+
+                        {% for state in states %}
+
+                            <option
+                                value="{{ state }}"
+                                {% if selected_state == state %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ state }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CITY -->
+
+        <div class="col-lg-5">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body">
+
+                    <label
+                        class="form-label fw-semibold"
+                        for="citySelect"
+                    >
+                        City
+                    </label>
+
+                    <select
+                        id="citySelect"
+                        class="form-select"
+                        {% if not selected_state %}
+                            disabled
+                        {% endif %}
+                    >
+
+                        <option value="">
+                            Select City
+                        </option>
+
+                        {% if selected_state %}
+
+                            {% for city in cities %}
+
+                                <option
+                                    value="{{ city }}"
+                                    {% if selected_city == city %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ city }}
+                                </option>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTON -->
+
+        <div class="col-lg-2 d-flex align-items-end">
+
+            <form
+                method="POST"
+                action="{{ url_for('predict') }}"
+                class="w-100"
+            >
+
+                <input
+                    type="hidden"
+                    name="state"
+                    id="hiddenState"
+                    value="{{ selected_state }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="city"
+                    id="hiddenCity"
+                    value="{{ selected_city }}"
+                >
+
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100"
+                >
+                    Predict
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MESSAGE
+    ====================================================== -->
+
+    {% if message %}
+
+        <div class="alert alert-warning mt-4">
+
+            ⚠️ {{ message }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         TODAY / YESTERDAY / DIFFERENCE
+    ====================================================== -->
+
+    {% if today_price is not none %}
+
+        <div class="row g-4 mt-2">
+
+            <!-- TODAY -->
+
+            <div class="col-md-4">
+
+                <div class="card shadow border-0 h-100">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="text-muted">
+                            Today's Petrol Price
+                        </h5>
+
+                        <h1
+                            class="display-5 fw-bold text-danger"
+                        >
+                            ₹{{ "%.2f"|format(today_price) }}
+                        </h1>
+
+                        <p class="mb-0">
+                            {{ selected_city }},
+                            {{ selected_state }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- YESTERDAY -->
+
+            <div class="col-md-4">
+
+                <div class="card shadow border-0 h-100">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="text-muted">
+                            Yesterday's Petrol Price
+                        </h5>
+
+                        {% if yesterday_price is not none %}
+
+                            <h1
+                                class="display-5 fw-bold text-secondary"
+                            >
+                                ₹{{ "%.2f"|format(
+                                    yesterday_price
+                                ) }}
+                            </h1>
+
+                        {% else %}
+
+                            <h3 class="mt-4">
+                                Not Available
+                            </h3>
+
+                        {% endif %}
+
+                        <p class="mb-0">
+                            Historical dataset
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DIFFERENCE -->
+
+            <div class="col-md-4">
+
+                <div class="card shadow border-0 h-100">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="text-muted">
+                            Price Difference
+                        </h5>
+
+                        {% if price_difference is not none %}
+
+                            {% if price_difference > 0 %}
+
+                                <h1
+                                    class="display-5 fw-bold text-danger"
+                                >
+                                    +₹{{ "%.2f"|format(
+                                        price_difference
+                                    ) }}
+                                </h1>
+
+                                <p class="text-danger">
+                                    Price increased
+                                </p>
+
+                            {% elif price_difference < 0 %}
+
+                                <h1
+                                    class="display-5 fw-bold text-success"
+                                >
+                                    ₹{{ "%.2f"|format(
+                                        price_difference
+                                    ) }}
+                                </h1>
+
+                                <p class="text-success">
+                                    Price decreased
+                                </p>
+
+                            {% else %}
+
+                                <h1
+                                    class="display-5 fw-bold"
+                                >
+                                    ₹0.00
+                                </h1>
+
+                                <p>
+                                    No change
+                                </p>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <h3 class="mt-4">
+                                Not Available
+                            </h3>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             TOMORROW PREDICTION
+        ================================================== -->
+
+        <div class="row mt-4">
+
+            <div class="col-lg-12">
+
+                <div class="card shadow border-0">
+
+                    <div class="card-body text-center p-5">
+
+                        <h4 class="fw-bold">
+                            🔮 Tomorrow's Petrol Price
+                        </h4>
+
+                        {% if tomorrow_price is not none %}
+
+                            <h1
+                                class="display-3 fw-bold text-primary mt-3"
+                            >
+                                ₹{{ "%.2f"|format(
+                                    tomorrow_price
+                                ) }}
+                            </h1>
+
+                            {% if prediction_date %}
+
+                                <p class="text-muted">
+                                    Predicted price for
+                                    {{ prediction_date }}
+                                </p>
+
+                            {% endif %}
+
+                            <p class="small text-muted">
+                                Prediction based on historical
+                                petrol price movement for the
+                                selected city.
+                            </p>
+
+                        {% else %}
+
+                            <p class="text-muted mt-3">
+                                Select a State and City to
+                                predict tomorrow's price.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PRICE INFORMATION
+        ================================================== -->
+
+        <div class="row mt-4">
+
+            <div class="col-lg-12">
+
+                <div class="card shadow border-0">
+
+                    <div class="card-body">
+
+                        <div class="row text-center">
+
+                            <div class="col-md-4">
+
+                                <strong>
+                                    Location
+                                </strong>
+
+                                <p class="mb-0">
+                                    {{ selected_city }},
+                                    {{ selected_state }}
+                                </p>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <strong>
+                                    Today's Price Source
+                                </strong>
+
+                                <p class="mb-0">
+                                    {{ source or "Not Available" }}
+                                </p>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <strong>
+                                    Prediction
+                                </strong>
+
+                                <p class="mb-0">
+                                    Historical Price Trend
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =====================================================
+     CITY SELECTION JAVASCRIPT
+====================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const stateSelect =
+            document.getElementById(
+                "stateSelect"
+            );
+
+        const citySelect =
+            document.getElementById(
+                "citySelect"
+            );
+
+        const hiddenState =
+            document.getElementById(
+                "hiddenState"
+            );
+
+        const hiddenCity =
+            document.getElementById(
+                "hiddenCity"
+            );
+
+
+        /* =================================================
+           STATE CHANGE
+        ================================================= */
+
+        stateSelect.addEventListener(
+            "change",
+            function () {
+
+                const state =
+                    stateSelect.value;
+
+                hiddenState.value =
+                    state;
+
+                hiddenCity.value =
+                    "";
+
+                citySelect.innerHTML =
+                    '<option value="">Loading cities...</option>';
+
+                citySelect.disabled =
+                    true;
+
+
+                if (!state) {
+
+                    citySelect.innerHTML =
+                        '<option value="">Select City</option>';
+
+                    return;
+
+                }
+
+
+                fetch(
+                    `/get-cities?state=${encodeURIComponent(state)}`
+                )
+
+                .then(
+                    response => {
+
+                        if (!response.ok) {
+
+                            throw new Error(
+                                "Unable to load cities"
+                            );
+
+                        }
+
+                        return response.json();
+
+                    }
+                )
+
+                .then(
+                    cities => {
+
+                        citySelect.innerHTML =
+                            '<option value="">Select City</option>';
+
+
+                        cities.forEach(
+                            function (city) {
+
+                                const option =
+                                    document.createElement(
+                                        "option"
+                                    );
+
+                                option.value =
+                                    city;
+
+                                option.textContent =
+                                    city;
+
+                                citySelect.appendChild(
+                                    option
+                                );
+
+                            }
+                        );
+
+
+                        citySelect.disabled =
+                            false;
+
+                    }
+                )
+
+                .catch(
+                    error => {
+
+                        console.error(
+                            error
+                        );
+
+                        citySelect.innerHTML =
+                            '<option value="">Unable to load cities</option>';
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =================================================
+           CITY CHANGE
+        ================================================= */
+
+        citySelect.addEventListener(
+            "change",
+            function () {
+
+                hiddenCity.value =
+                    citySelect.value;
+
+            }
+        );
+
+    }
+);
+
+</script>
+
+{% endblock %}
